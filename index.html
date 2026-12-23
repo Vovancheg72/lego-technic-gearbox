@@ -6,27 +6,39 @@
 <title>LEGO Technic Gearbox 11.0</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#1b2130;--panel2:#252d40;--text:#f4f6fb;--muted:#aab4c8;--accent:#65b5ff;--green:#63dfa0;--line:#354057}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#202c43,#10131b 55%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
-header{padding:28px 18px 18px;text-align:center}h1{margin:0;font-size:clamp(25px,5vw,42px)}header p{color:var(--muted);margin:8px 0}
-main{width:min(1050px,100%);margin:auto;padding:12px 16px 42px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003}
-h2{font-size:21px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}select,input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:16px}
-button{border:0;border-radius:11px;padding:12px 17px;background:var(--accent);color:#07111d;font-weight:750;font-size:15px;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.result{font-size:clamp(30px,7vw,52px);font-weight:850;letter-spacing:-1px;color:var(--green);text-align:center;margin:8px 0}
-.sub{text-align:center;color:var(--muted)}.pill{display:inline-block;background:#293b52;color:#cfe8ff;padding:5px 10px;border-radius:99px;font-size:13px}
-table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
-.note{font-size:13px;color:var(--muted)}.hidden{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#202c43,#10131b 55%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{padding:28px 18px 18px;text-align:center}
+h1{margin:0;font-size:clamp(25px,5vw,42px)}
+header p{color:var(--muted);margin:8px 0}
+main{width:min(1050px,100%);margin:auto;padding:12px 16px 42px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:21px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:16px}
+button{border:0;border-radius:11px;padding:12px 17px;background:var(--accent);color:#07111d;font-weight:750;font-size:15px;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:clamp(30px,7vw,52px);font-weight:850;letter-spacing:-1px;color:var(--green);text-align:center;margin:8px 0}
+.sub{text-align:center;color:var(--muted)}
+.pill{display:inline-block;background:#293b52;color:#cfe8ff;padding:5px 10px;border-radius:99px;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
 @media(max-width:600px){.panel{padding:16px}th,td{padding:8px 5px;font-size:14px}}
 </style>
 </head>
 <body>
-<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.0</p><span class="pill">Работает без интернета</span></header>
+<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.0</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
 <main>
 <section class="panel">
 <h2>1. Выбери тип передачи</h2>
 <div class="grid">
 <div><label for="type">Тип механизма</label><select id="type"><option value="gears">Обычные шестерёнки</option><option value="worm">Червячная передача</option></select></div>
-<div id="wormTurnsWrap" class="hidden"><label for="wormTurns">Заходов у червяка</label><select id="wormTurns"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+<div id="wormTurnsWrap" class="hidden"><label for="wormTurns">Заходов у червяка</label><select id="wormTurns"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
 </div>
 </section>
 <section class="panel">
@@ -43,7 +55,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;
 <div class="result" id="ratio">5 : 1</div>
 <div class="sub" id="meaning">Выход вращается в 5 раз медленнее входа</div>
 <div class="grid" style="margin-top:18px">
-<div><label>Передаточное отношение (выход / вход)</label><strong id="fraction">1/5</strong></div>
+<div><label>Передаточное отношение (вход : выход)</label><strong id="fraction">5/1</strong></div>
 <div><label>Изменение скорости</label><strong id="speed">В 5 раз медленнее</strong></div>
 <div><label>Обороты выхода на 1 оборот входа</label><strong id="rpm">0,2</strong></div>
 </div>
@@ -59,54 +71,88 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;
 </section>
 <section class="panel">
 <h2>Как читать результат?</h2>
-<p><b>5 : 1</b> — ведомая шестерёнка делает 1 оборот, пока ведущая делает 5. Это замедление в 5 раз.</p>
+<p><b>5 : 1</b> — выход делает 1 оборот, пока вход делает 5. Это замедление в 5 раз.</p>
 <p><b>1 : 5</b> — выход делает 5 оборотов за 1 оборот входа. Это ускорение в 5 раз.</p>
 <p class="note">Важно: список показывает размеры зубчатых элементов, но не гарантирует, что любые две детали можно напрямую соединить. Проверяй совместимость и расположение осей в своей модели LEGO Technic.</p>
 </section>
 </main>
 <script>
 const sizes=[8,12,16,20,24,28,35,36,40,56,60,64,168];
-const $=id=>document.getElementById(id);
-function fill(select){select.innerHTML='';sizes.forEach(n=>{let o=document.createElement('option');o.value=n;o.textContent=n+' зубьев';select.appendChild(o)})}
-fill($('driver'));fill($('driven'));$('driver').value='8';$('driven').value='40';
-function gcd(a,b){return b?gcd(b,a%b):a}
-function fmt(n){return Number(n.toPrecision(8)).toLocaleString('ru-RU')}
+const $=function(id){return document.getElementById(id);};
+function fill(select){
+  select.innerHTML="";
+  sizes.forEach(function(n){
+    const option=document.createElement("option");
+    option.value=String(n);
+    option.textContent=n+" зубьев";
+    select.appendChild(option);
+  });
+}
+fill($("driver"));
+fill($("driven"));
+$("driver").value="8";
+$("driven").value="40";
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function fmt(n){return Number(n.toPrecision(8)).toLocaleString("ru-RU");}
 function calculate(){
- const worm=$('type').value==='worm';
- const a=Number($('driver').value),b=Number($('driven').value);
- const inputTeeth=worm?Number($('wormTurns').value):a;
- const outputTeeth=b;
- const ratio=outputTeeth/inputTeeth; // выход / вход
- const g=gcd(inputTeeth,outputTeeth),num=outputTeeth/g,den=inputTeeth/g;
- let display;
- if(num===den)display='1 : 1';
- else if(num<0den)display=`${num} : ${den}`;
- else display=`${num} : ${den}`;
- $('ratio').textContent=display;
- $('fraction').textContent=` {num}/${den}`;
- $('rpm').textContent=fmt(ratio);
- $('speed').textContent=ratio<1?`${1} раз медленнее :ratio>0?`В ${fmt(ratio)} раз быстаее:';
- $('meaning').textContent=ratio<1?`Выход вращается в ${fmt(1/ratio)} раз медленнее входа`:ratio>1?`Выход вращается в ${fmt(ratio)} раз быстрее входа`:'Скорость не меняется';
- return {ratio,num,den,display,inputTeeth,outputTeeth};
+  const worm=$("type").value==="worm";
+  const driverTeeth=Number($("driver").value);
+  const drivenTeeth=Number($("driven").value);
+  const inputTeeth=worm?Number($("wormTurns").value):driverTeeth;
+  const outputTeeth=drivenTeeth;
+  const speedFactor=inputTeeth/outputTeeth;
+  const g=gcd(inputTeeth,outputTeeth);
+  const ratioTop=outputTeeth/g;
+  const ratioBottom=inputTeeth/g;
+  $("ratio").textContent=ratioTop+" : "+ratioBottom;
+  $("fraction").textContent=ratioTop+"/"+ratioBottom;
+  $("rpm").textContent=fmt(speedFactor);
+  if(speedFactor<1){
+    $("speed").textContent="В "+fmt(1/speedFactor)+" раз медленнее";
+    $("meaning").textContent="Выход вращается в "+fmt(1/speedFactor)+" раз медленнее входа";
+  }else if(speedFactor>1){
+    $("speed").textContent="В "+fmt(speedFactor)+" раз быстрее";
+    $("meaning").textContent="Выход вращается в "+fmt(speedFactor)+" раз быстрее входа";
+  }else{
+    $("speed").textContent="Без изменения скорости";
+    $("meaning").textContent="Скорость не меняется";
+  }
+  return {speedFactor:speedFactor,ratioTop:ratioTop,ratioBottom:ratioBottom};
 }
 function updateType(){
- const worm=$('type').value==='worm';
- $('wormTurnsWrap').classList.toggle('hidden',!worm);
- $('driverWrap').classList.toggle('hidden',worm);
- $('typeNote').textContent=worm?'Червяк задаёт число зубьев за один оборот по числу заходов; колесо — ведомая деталь.':'Ведущая — та, которая крутится от мотора. Ведомая — та, которую она вращает.';
+  const worm=$("type").value==="worm";
+  $("wormTurnsWrap").classList.toggle("hidden",!worm);
+  $("driverWrap").classList.toggle("hidden",worm);
+  $("typeNote").textContent=worm
+    ?"Червяк задаёт число зубьев за один оборот по числу заходов; колесо — ведомая деталь."
+    :"Ведущая — та, которая крутится от мотора. Ведомая — та, которую она вращает.";
 }
-$('type').addEventListener('change',()=>{updateType();calculate()});
-$('calculate').addEventListener('click',calculate);
-$('swap').addEventListener('click',()=>{let a=$('driver').value;$('driver').value=$('driven').value;$('driven').value=a;calculate()});
-$('multi').addEventListener('click',()=>{
- const r=calculate(),count=Math.max(1,Math.min(20,Number($('stages').value)||1)),repeat=$('repeat').checked;
- let total=repeat?Math.pow(r.ratio,count):r.ratio;
- let html='<table><thead><tr><th>Ступень</th><th>Отношение (выход/вход)</th><th>Обороты выхода</th></tr></thead><tbody>';
- for(let i=1;i<=count;i++){let val=repeat?Math.pow(r.ratio,i):r.ratio;html+=`<tr><td>${i}</td><td>${fmt(val)}</td><td>${fmt(val)} за 1 оборот входа</td></tr>`;if(!repeat)break}
- html+='</tbody></table>';
- html+=`<p><b>Общее отношение после ${count} ступен${count===1?'и':count<5?'ей':'ей'}:</b> ${fmt(total)} оборота выхода на 1 оборот входа.</p>`;
- $('multiResult').innerHTML=html;
+$("type").addEventListener("change",function(){updateType();calculate();});
+$("calculate").addEventListener("click",calculate);
+$("swap").addEventListener("click",function(){
+  const oldValue=$("driver").value;
+  $("driver").value=$("driven").value;
+  $("driven").value=oldValue;
+  calculate();
 });
-updateType();calculate();$('multi').click();
+$("multi").addEventListener("click",function(){
+  const result=calculate();
+  const count=Math.max(1,Math.min(20,Number($("stages").value)||1));
+  const repeat=$("repeat").checked;
+  const total=repeat?Math.pow(result.speedFactor,count):result.speedFactor;
+  let html="<table><thead><tr><th>Ступень</th><th>Скорость выхода / входа</th><th>Обороты выхода</th></tr></thead><tbody>";
+  for(let i=1;i<=count;i++){
+    const value=repeat?Math.pow(result.speedFactor,i):result.speedFactor;
+    html+="<tr><td>"+i+"</td><td>"+fmt(value)+"</td><td>"+fmt(value)+" за 1 оборот входа</td></tr>";
+    if(!repeat)break;
+  }
+  html+="</tbody></table>";
+  html+="<p><b>Общее число оборотов выхода после "+count+" ступеней:</b> "+fmt(total)+" за 1 оборот входа.</p>";
+  $("multiResult").innerHTML=html;
+});
+updateType();
+calculate();
+$("multi").click();
 </script>
-</body></html
+</body>
+</html>
