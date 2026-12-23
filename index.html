@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEGO Technic Gearbox 11.4</title>
+<title>LEGO Technic Gearbox 11.5</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#1b2130;--panel2:#252d40;--text:#f4f6fb;--muted:#aab4c8;--accent:#65b5ff;--green:#63dfa0;--line:#354057}
 *{box-sizing:border-box}
@@ -37,6 +37,11 @@ th{color:var(--muted);font-weight:600}
 .diagram-caption{font-size:13px;color:var(--muted);text-align:center;margin:5px 0 0}
 
 .gear-pair-svg{display:block;width:100%;height:auto;max-height:450px}
+#wormWheelRotor{transform-box:fill-box;transform-origin:center;animation:wormWheelRotate 336s linear infinite}
+#wormThreadShadow,#wormThreadHighlight{stroke-dasharray:9 7;animation:wormThreadRoll 1.2s linear infinite}
+@keyframes wormWheelRotate{to{transform:rotate(360deg)}}
+@keyframes wormThreadRoll{to{stroke-dashoffset:-32}}
+@media(prefers-reduced-motion:reduce){#wormWheelRotor,#wormThreadShadow,#wormThreadHighlight{animation:none!important}}
 .gear-rotor{transform-box:fill-box;transform-origin:center;animation:gearSpinForward 6s linear infinite}
 #outputGearRotor{animation-name:gearSpinReverse}
 @keyframes gearSpinForward{to{transform:rotate(360deg)}}
@@ -47,7 +52,7 @@ th{color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
-<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.4</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
+<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.5</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
 <main>
 <section class="panel">
 <h2>1. Выбери тип передачи</h2>
@@ -75,34 +80,35 @@ th{color:var(--muted);font-weight:600}
       <linearGradient id="wormMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e5f5"/><stop offset=".25" stop-color="#829ab5"/><stop offset=".58" stop-color="#405775"/><stop offset="1" stop-color="#19283d"/></linearGradient>
       <linearGradient id="gearMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5d8ed"/><stop offset=".45" stop-color="#6684a5"/><stop offset="1" stop-color="#263d5a"/></linearGradient>
       <radialGradient id="gearFace"><stop offset="0" stop-color="#344b68"/><stop offset="1" stop-color="#1b2b42"/></radialGradient>
-      <clipPath id="wormClip"><rect x="80" y="91" width="292" height="42" rx="8"/></clipPath>
+      <clipPath id="wormClip"><rect x="330" y="45" width="326" height="42" rx="8"/></clipPath>
       <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
     </defs>
-    <ellipse cx="493" cy="359" rx="145" ry="13" fill="#000" opacity=".22" filter="url(#softShadow)"/>
-    <g id="wormWheelGroup" transform="translate(493 210)">
+    <ellipse cx="493" cy="369" rx="145" ry="13" fill="#000" opacity=".22" filter="url(#softShadow)"/>
+    <g id="wormWheelGroup" transform="translate(493 224)">
+      <g id="wormWheelRotor">
       <path id="wormGearPath" d="" fill="url(#gearMetal)" stroke="#d7e5f5" stroke-width="1.5"/>
       <circle id="wormWheelFace" r="107" fill="url(#gearFace)" stroke="#8ca7c5" stroke-width="3"/>
       <path id="wormWheelSpokes" d="" fill="none" stroke="#7894b4" stroke-width="14" stroke-linecap="round" opacity=".78"/>
       <circle id="wormWheelHub" r="38" fill="#172337" stroke="#a9bfd8" stroke-width="5"/>
       <circle id="wormWheelBore" r="13" fill="#0d1522" stroke="#6884a5" stroke-width="3"/>
       <text x="0" y="6" text-anchor="middle" fill="#eaf3ff" font-size="17" font-weight="800" id="gearCenterText">168T</text>
+      </g>
     </g>
     <g id="wormShaftGroup" transform="translate(0 0)">
-      <rect x="42" y="101" width="365" height="22" rx="11" fill="#182a40" stroke="#8ea8c5" stroke-width="1.8"/>
-      <rect x="80" y="91" width="292" height="42" rx="8" fill="url(#wormMetal)" stroke="#d5e4f5" stroke-width="1.8"/>
+      <rect x="300" y="55" width="365" height="22" rx="11" fill="#182a40" stroke="#8ea8c5" stroke-width="1.8"/>
+      <rect x="330" y="45" width="326" height="42" rx="8" fill="url(#wormMetal)" stroke="#d5e4f5" stroke-width="1.8"/>
       <g clip-path="url(#wormClip)">
-        <rect x="80" y="91" width="292" height="42" fill="#536e8d" opacity=".55"/>
+        <rect x="330" y="45" width="326" height="42" fill="#536e8d" opacity=".55"/>
         <path id="wormThreadShadow" d="" fill="none" stroke="#172a41" stroke-width="10" stroke-linecap="butt"/>
         <path id="wormThreadHighlight" d="" fill="none" stroke="#e6f2ff" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
-        <path d="M88 96 H363" stroke="#fff" stroke-width="2" opacity=".22"/>
+        <path d="M338 50 H648" stroke="#fff" stroke-width="2" opacity=".22"/>
       </g>
-      <rect x="68" y="96" width="15" height="32" rx="3" fill="#314b68" stroke="#c1d3e6" stroke-width="2"/>
-      <rect x="369" y="96" width="15" height="32" rx="3" fill="#8299b6" stroke="#d7e5f5" stroke-width="2"/>
-      <rect x="384" y="103" width="24" height="18" rx="4" fill="#263d5a" stroke="#9fb4ce" stroke-width="2"/>
+      <rect x="318" y="50" width="15" height="32" rx="3" fill="#314b68" stroke="#c1d3e6" stroke-width="2"/>
+      <rect x="653" y="50" width="15" height="32" rx="3" fill="#8299b6" stroke="#d7e5f5" stroke-width="2"/>
     </g>
-    <path d="M345 145 L378 119" stroke="#65b5ff" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
-    <text x="220" y="48" text-anchor="middle" fill="#eaf3ff" font-size="16" font-weight="800">ВИНТОВОЙ ЧЕРВЯК</text>
-    <path d="M220 53 V69" stroke="#a9bfd8" stroke-width="1.5"/>
+    <path d="M493 91 L493 103" stroke="#65b5ff" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+    <text x="493" y="25" text-anchor="middle" fill="#eaf3ff" font-size="16" font-weight="800">ВИНТОВОЙ ЧЕРВЯК</text>
+    <path d="M493 30 V43" stroke="#a9bfd8" stroke-width="1.5"/>
     <text x="500" y="382" text-anchor="middle" fill="#eaf3ff" font-size="14" font-weight="700" id="gearSvgLabel">КОЛЕСО · 168 ЗУБЬЕВ</text>
   </svg>
   <p class="diagram-caption" id="wormCaption">Червяк с 1 заходом приводит колесо на 168 зубьев. Рисунок условный, не в масштабе.</p>
@@ -315,9 +321,9 @@ function renderWormDiagram(){
   // Наклонные витки на цилиндрическом валу: это винтовой червяк, а не гладкий палец.
   let thread="", highlight="";
   const pitch=30/turns;
-  for(let x=80;x<372;x+=pitch){
-    thread+="M"+x.toFixed(1)+" 91 L"+(x+17).toFixed(1)+" 133 ";
-    highlight+="M"+(x+2).toFixed(1)+" 91 L"+(x+19).toFixed(1)+" 133 ";
+  for(let x=320;x<665;x+=pitch){
+    thread+="M"+x.toFixed(1)+" 45 L"+(x+17).toFixed(1)+" 87 ";
+    highlight+="M"+(x+2).toFixed(1)+" 45 L"+(x+19).toFixed(1)+" 87 ";
   }
   $("wormThreadShadow").setAttribute("d",thread);
   $("wormThreadHighlight").setAttribute("d",highlight);
@@ -335,13 +341,17 @@ function renderWormDiagram(){
   $("gearCenterText").setAttribute("font-size",centerFont.toFixed(1));
   $("gearCenterText").setAttribute("y",(centerFont*0.34).toFixed(1));
   // Подводим конец винтового червяка к краю выбранного колеса.
-  const wormShift=112-dimensions.tipRadius;
+  const wormShift=0;
   $("wormShaftGroup").setAttribute("transform","translate("+wormShift.toFixed(2)+" 0)");
+  // Червяк делает один оборот за 2 секунды; колесо вращается в turns/teeth раз медленнее.
+  const wheelDuration=2*teeth/turns;
+  $("wormWheelRotor").style.animationDuration=wheelDuration+"s";
+  $("wormWheelRotor").style.animationDirection="normal";
   $("wheelToothBadge").textContent=teeth+" зубьев";
   $("gearCenterText").textContent=teeth+"T";
   $("gearSvgLabel").textContent="КОЛЕСО · "+teeth+" ЗУБЬЕВ";
   const turnWord=turns===1?"заходом":"заходами";
-  $("wormCaption").textContent="Винтовой червяк с "+turns+" "+turnWord+" приводит колесо на "+teeth+" зубьев. Схема условная: хорошо видны винтовые витки и зацепление с колесом.";
+  $("wormCaption").textContent="Витки червяка касаются зубьев колеса. Червяк вращается, колесо поворачивается в соответствии с передаточным отношением: "+turns+" заход(а) / "+teeth+" зубьев. Схема наглядная, не инженерный чертёж.";
   $("wormSvg").setAttribute("aria-label","Винтовой червяк и зубчатое колесо на "+teeth+" зубьев");
 }
 function updateType(){
