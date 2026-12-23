@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEGO Technic Gearbox 11.7</title>
+<title>LEGO Technic Gearbox 11.8</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#1b2130;--panel2:#252d40;--text:#f4f6fb;--muted:#aab4c8;--accent:#65b5ff;--green:#63dfa0;--line:#354057}
 *{box-sizing:border-box}
@@ -52,7 +52,7 @@ th{color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
-<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.7</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
+<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.8</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
 <main>
 <section class="panel">
 <h2>1. Выбери тип передачи</h2>
@@ -206,7 +206,13 @@ function calculate(){
   const g=gcd(inputTeeth,outputTeeth);
   const ratioTop=outputTeeth/g;
   const ratioBottom=inputTeeth/g;
-  $("ratio").textContent=ratioTop+" : "+ratioBottom;
+  // Для замедляющей передачи показываем отношение к одному обороту выхода:
+  // 500 зубьев против 8 — это 62,5:1 (то же самое, что 125:2).
+  const ratioValue=outputTeeth/inputTeeth;
+  const ratioLabel=(ratioValue>1 && !Number.isInteger(ratioValue))
+    ?fmt(ratioValue)+" : 1"
+    :ratioTop+" : "+ratioBottom;
+  $("ratio").textContent=ratioLabel;
   $("fraction").textContent=ratioTop+"/"+ratioBottom;
   $("rpm").textContent=fmt(speedFactor);
   if(speedFactor<1){
