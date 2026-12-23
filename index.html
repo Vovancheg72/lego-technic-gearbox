@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEGO Technic Gearbox 11.1</title>
+<title>LEGO Technic Gearbox 11.2</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#1b2130;--panel2:#252d40;--text:#f4f6fb;--muted:#aab4c8;--accent:#65b5ff;--green:#63dfa0;--line:#354057}
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ th{color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
-<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.1</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
+<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.2</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
 <main>
 <section class="panel">
 <h2>1. Выбери тип передачи</h2>
@@ -75,32 +75,36 @@ th{color:var(--muted);font-weight:600}
       <linearGradient id="wormMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e5f5"/><stop offset=".25" stop-color="#829ab5"/><stop offset=".58" stop-color="#405775"/><stop offset="1" stop-color="#19283d"/></linearGradient>
       <linearGradient id="gearMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5d8ed"/><stop offset=".45" stop-color="#6684a5"/><stop offset="1" stop-color="#263d5a"/></linearGradient>
       <radialGradient id="gearFace"><stop offset="0" stop-color="#344b68"/><stop offset="1" stop-color="#1b2b42"/></radialGradient>
-      <clipPath id="wormClip"><rect x="57" y="77" width="325" height="58" rx="29"/></clipPath>
+      <clipPath id="wormClip"><rect x="84" y="71" width="281" height="78" rx="39"/></clipPath>
       <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
     </defs>
     <ellipse cx="493" cy="359" rx="145" ry="13" fill="#000" opacity=".22" filter="url(#softShadow)"/>
-    <g transform="translate(493 210)">
-      <path id="wormGearPath" d="" fill="url(#gearMetal)" stroke="#d7e5f5" stroke-width="2"/>
-      <circle r="111" fill="url(#gearFace)" stroke="#8ca7c5" stroke-width="3"/>
-      <g stroke="#7894b4" stroke-width="17" stroke-linecap="round" opacity=".72">
-        <path d="M0 -88 V-42"/><path d="M62 -62 L30 -30"/><path d="M88 0 H43"/><path d="M62 62 L30 30"/>
-        <path d="M0 88 V42"/><path d="M-62 62 L-30 30"/><path d="M-88 0 H-43"/><path d="M-62 -62 L-30 -30"/>
-      </g>
-      <circle r="38" fill="#172337" stroke="#a9bfd8" stroke-width="8"/>
-      <circle r="13" fill="#0d1522" stroke="#6884a5" stroke-width="4"/>
-      <text x="0" y="7" text-anchor="middle" fill="#eaf3ff" font-size="17" font-weight="800" id="gearCenterText">168T</text>
+    <g id="wormWheelGroup" transform="translate(493 210)">
+      <path id="wormGearPath" d="" fill="url(#gearMetal)" stroke="#d7e5f5" stroke-width="1.5"/>
+      <circle id="wormWheelFace" r="107" fill="url(#gearFace)" stroke="#8ca7c5" stroke-width="3"/>
+      <path id="wormWheelSpokes" d="" fill="none" stroke="#7894b4" stroke-width="14" stroke-linecap="round" opacity=".78"/>
+      <circle id="wormWheelHub" r="38" fill="#172337" stroke="#a9bfd8" stroke-width="5"/>
+      <circle id="wormWheelBore" r="13" fill="#0d1522" stroke="#6884a5" stroke-width="3"/>
+      <text x="0" y="6" text-anchor="middle" fill="#eaf3ff" font-size="17" font-weight="800" id="gearCenterText">168T</text>
     </g>
-    <g>
-      <rect x="57" y="77" width="325" height="58" rx="29" fill="url(#wormMetal)" stroke="#d5e4f5" stroke-width="2"/>
-      <g clip-path="url(#wormClip)" stroke="#243a57" stroke-width="9" opacity=".9">
-        <path d="M75 132 L118 76 M101 138 L144 80 M127 140 L170 82 M153 140 L196 82 M179 140 L222 82 M205 140 L248 82 M231 140 L274 82 M257 140 L300 82 M283 140 L326 82 M309 140 L352 82 M335 140 L378 82"/>
+    <g id="wormShaftGroup" transform="translate(0 0)">
+      <rect x="43" y="98" width="360" height="26" rx="13" fill="#263d5a" stroke="#9fb4ce" stroke-width="2"/>
+      <rect x="84" y="72" width="281" height="77" rx="38" fill="url(#wormMetal)" stroke="#d5e4f5" stroke-width="2"/>
+      <g clip-path="url(#wormClip)">
+        <path d="M88 142 C108 142 111 79 131 79 S154 142 174 142 S197 79 217 79 S240 142 260 142 S283 79 303 79 S326 142 346 142 S369 79 389 79" fill="none" stroke="#263b56" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M88 136 C108 136 111 73 131 73 S154 136 174 136 S197 73 217 73 S240 136 260 136 S283 73 303 73 S326 136 346 136 S369 73 389 73" fill="none" stroke="#e1efff" stroke-width="3.5" opacity=".72" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M88 146 C108 146 111 83 131 83 S154 146 174 146 S197 83 217 83 S240 146 260 146 S283 83 303 83 S326 146 346 146 S369 83 389 83" fill="none" stroke="#172a41" stroke-width="3" opacity=".85" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M92 89 H355" stroke="#f6fbff" stroke-width="3" opacity=".18" stroke-linecap="round"/>
       </g>
-      <path d="M71 91 H355" stroke="#f1f7ff" stroke-width="4" opacity=".4" stroke-linecap="round"/>
-      <ellipse cx="61" cy="106" rx="12" ry="28" fill="#263d5a" stroke="#9fb4ce" stroke-width="2"/>
+      <ellipse cx="85" cy="110" rx="12" ry="37" fill="#314b68" stroke="#c1d3e6" stroke-width="2.5"/>
+      <ellipse cx="85" cy="110" rx="5" ry="19" fill="#15243a" stroke="#8fa9c6" stroke-width="2"/>
+      <rect x="358" y="87" width="18" height="46" rx="5" fill="#8299b6" stroke="#d7e5f5" stroke-width="2"/>
+      <rect x="376" y="97" width="28" height="26" rx="5" fill="#263d5a" stroke="#9fb4ce" stroke-width="2"/>
+      <path d="M373 91 V129" stroke="#eef6ff" stroke-width="2" opacity=".45"/>
     </g>
     <path d="M345 145 L378 119" stroke="#65b5ff" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
-    <text x="178" y="57" text-anchor="middle" fill="#eaf3ff" font-size="16" font-weight="700">ЧЕРВЯК</text>
-    <path d="M178 62 V76" stroke="#a9bfd8" stroke-width="1.5"/>
+    <text x="220" y="48" text-anchor="middle" fill="#eaf3ff" font-size="16" font-weight="800">ВИНТОВОЙ ЧЕРВЯК</text>
+    <path d="M220 53 V69" stroke="#a9bfd8" stroke-width="1.5"/>
     <text x="500" y="382" text-anchor="middle" fill="#eaf3ff" font-size="14" font-weight="700" id="gearSvgLabel">КОЛЕСО · 168 ЗУБЬЕВ</text>
   </svg>
   <p class="diagram-caption" id="wormCaption">Червяк с 1 заходом приводит колесо на 168 зубьев. Рисунок условный, не в масштабе.</p>
@@ -117,29 +121,25 @@ th{color:var(--muted);font-weight:600}
       <radialGradient id="inputGearFace"><stop offset="0" stop-color="#355a7b"/><stop offset="1" stop-color="#1a3550"/></radialGradient>
       <radialGradient id="outputGearFace"><stop offset="0" stop-color="#356b58"/><stop offset="1" stop-color="#193d32"/></radialGradient>
     </defs>
-    <g id="inputGearPosition" transform="translate(260 165) scale(.5)">
+    <g id="inputGearPosition" transform="translate(260 165)">
       <g class="gear-rotor" id="inputGearRotor">
-        <path id="inputGearPath" d="" fill="url(#inputGearMetal)" stroke="#d7efff" stroke-width="2"/>
-        <circle r="111" fill="url(#inputGearFace)" stroke="#9bd1f5" stroke-width="3"/>
-        <g stroke="#82bce5" stroke-width="17" stroke-linecap="round" opacity=".8">
-          <path d="M0 -88 V-42"/><path d="M62 -62 L30 -30"/><path d="M88 0 H43"/><path d="M62 62 L30 30"/>
-          <path d="M0 88 V42"/><path d="M-62 62 L-30 30"/><path d="M-88 0 H-43"/><path d="M-62 -62 L-30 -30"/>
-        </g>
-        <circle r="38" fill="#172337" stroke="#b6dcf7" stroke-width="8"/>
+        <path id="inputGearPath" d="" fill="url(#inputGearMetal)" stroke="#d7efff" stroke-width="1.4"/>
+        <circle id="inputGearFace" r="5" fill="url(#inputGearFace)" stroke="#9bd1f5" stroke-width="1"/>
+        <path id="inputGearSpokes" d="" fill="none" stroke="#82bce5" stroke-width="1" stroke-linecap="round" opacity=".85"/>
+        <circle id="inputGearHub" r="2" fill="#172337" stroke="#b6dcf7" stroke-width="1"/>
+        <circle id="inputGearBore" r=".7" fill="#0d1522" stroke="#b6dcf7" stroke-width=".6"/>
       </g>
-      <text x="0" y="7" text-anchor="middle" fill="#f3f9ff" font-size="21" font-weight="900" id="inputGearCenter">8</text>
+      <text x="0" y="3" text-anchor="middle" fill="#f3f9ff" font-size="8" font-weight="900" id="inputGearCenter">8</text>
     </g>
-    <g id="outputGearPosition" transform="translate(440 165) scale(.5)">
+    <g id="outputGearPosition" transform="translate(440 165)">
       <g class="gear-rotor" id="outputGearRotor">
-        <path id="outputGearPath" d="" fill="url(#outputGearMetal)" stroke="#d3f8e4" stroke-width="2"/>
-        <circle r="111" fill="url(#outputGearFace)" stroke="#98dbb9" stroke-width="3"/>
-        <g stroke="#80cba5" stroke-width="17" stroke-linecap="round" opacity=".8">
-          <path d="M0 -88 V-42"/><path d="M62 -62 L30 -30"/><path d="M88 0 H43"/><path d="M62 62 L30 30"/>
-          <path d="M0 88 V42"/><path d="M-62 62 L-30 30"/><path d="M-88 0 H-43"/><path d="M-62 -62 L-30 -30"/>
-        </g>
-        <circle r="38" fill="#172337" stroke="#b7e9d0" stroke-width="8"/>
+        <path id="outputGearPath" d="" fill="url(#outputGearMetal)" stroke="#d3f8e4" stroke-width="1.4"/>
+        <circle id="outputGearFace" r="5" fill="url(#outputGearFace)" stroke="#98dbb9" stroke-width="1"/>
+        <path id="outputGearSpokes" d="" fill="none" stroke="#80cba5" stroke-width="1" stroke-linecap="round" opacity=".85"/>
+        <circle id="outputGearHub" r="2" fill="#172337" stroke="#b7e9d0" stroke-width="1"/>
+        <circle id="outputGearBore" r=".7" fill="#0d1522" stroke="#b7e9d0" stroke-width=".6"/>
       </g>
-      <text x="0" y="7" text-anchor="middle" fill="#f3fff8" font-size="21" font-weight="900" id="outputGearCenter">40</text>
+      <text x="0" y="3" text-anchor="middle" fill="#f3fff8" font-size="8" font-weight="900" id="outputGearCenter">40</text>
     </g>
     <text x="260" y="348" text-anchor="middle" fill="#b9e2ff" font-size="17" font-weight="800" id="inputGearLabel">ВЕДУЩАЯ · 8 ЗУБЬЕВ</text>
     <text x="440" y="348" text-anchor="middle" fill="#c5f3d9" font-size="17" font-weight="800" id="outputGearLabel">ВЕДОМАЯ · 40 ЗУБЬЕВ</text>
@@ -217,18 +217,55 @@ function calculate(){
   }
   return {speedFactor:speedFactor,ratioTop:ratioTop,ratioBottom:ratioBottom};
 }
+function gearDimensions(teeth){
+  const pitchRadius=teeth*0.78;
+  return {pitchRadius:pitchRadius,rootRadius:Math.max(1,pitchRadius-2.7),tipRadius:pitchRadius+2.7};
+}
 function gearOutlinePath(teeth){
-  const root=119,tip=137,pitch=Math.PI*2/teeth;
-  const offsets=[-0.5,-0.28,-0.22,0.22,0.28,0.5];
-  const radii=[root,root,tip,tip,root,root];
+  const dimensions=gearDimensions(teeth);
+  const pitch=Math.PI*2/teeth;
+  const offsets=[-0.5,-0.30,-0.22,0.22,0.30,0.5];
+  const radii=[dimensions.rootRadius,dimensions.rootRadius,dimensions.tipRadius,dimensions.tipRadius,dimensions.rootRadius,dimensions.rootRadius];
   const points=[];
   for(let tooth=0;tooth<teeth;tooth++){
     for(let i=0;i<offsets.length;i++){
       const angle=(tooth+0.5+offsets[i])*pitch;
-      points.push((Math.cos(angle)*radii[i]).toFixed(2)+","+(Math.sin(angle)*radii[i]).toFixed(2));
+      points.push((Math.cos(angle)*radii[i]).toFixed(3)+","+(Math.sin(angle)*radii[i]).toFixed(3));
     }
   }
   return "M"+points.join(" L")+" Z";
+}
+function spokePath(pitchRadius,hubRadius){
+  const outer=pitchRadius*0.80;
+  const inner=hubRadius*1.35;
+  let path="";
+  for(let i=0;i<8;i++){
+    const angle=i*Math.PI/4;
+    const x1=Math.cos(angle)*inner, y1=Math.sin(angle)*inner;
+    const x2=Math.cos(angle)*outer, y2=Math.sin(angle)*outer;
+    path+="M"+x1.toFixed(2)+" "+y1.toFixed(2)+" L"+x2.toFixed(2)+" "+y2.toFixed(2)+" ";
+  }
+  return path;
+}
+function decorateGear(prefix,teeth){
+  const dimensions=gearDimensions(teeth);
+  const pitch=dimensions.pitchRadius;
+  const faceRadius=Math.max(1,pitch*0.78);
+  const hubRadius=Math.max(1,pitch*0.31);
+  const boreRadius=Math.max(0.6,pitch*0.105);
+  $(prefix+"GearPath").setAttribute("d",gearOutlinePath(teeth));
+  $(prefix+"GearFace").setAttribute("r",faceRadius.toFixed(2));
+  $(prefix+"GearFace").setAttribute("stroke-width",Math.max(0.7,pitch*0.025).toFixed(2));
+  $(prefix+"GearSpokes").setAttribute("d",spokePath(pitch,hubRadius));
+  $(prefix+"GearSpokes").setAttribute("stroke-width",Math.max(0.65,pitch*0.105).toFixed(2));
+  $(prefix+"GearHub").setAttribute("r",hubRadius.toFixed(2));
+  $(prefix+"GearHub").setAttribute("stroke-width",Math.max(0.65,pitch*0.065).toFixed(2));
+  $(prefix+"GearBore").setAttribute("r",boreRadius.toFixed(2));
+  $(prefix+"GearBore").setAttribute("stroke-width",Math.max(0.45,pitch*0.035).toFixed(2));
+  const fontSize=Math.max(7,Math.min(19,pitch*0.78));
+  $(prefix+"GearCenter").setAttribute("font-size",fontSize.toFixed(1));
+  $(prefix+"GearCenter").setAttribute("y",(fontSize*0.34).toFixed(1));
+  return dimensions;
 }
 function renderGearPairDiagram(){
   const worm=$("type").value==="worm";
@@ -237,23 +274,20 @@ function renderGearPairDiagram(){
 
   const inputTeeth=Number($("driver").value)||8;
   const outputTeeth=Number($("driven").value)||40;
-  const minRoot=Math.pow(8,0.72);
-  const maxRoot=Math.pow(168,0.72);
-  function visualRadius(teeth){
-    return 40+(Math.pow(teeth,0.72)-minRoot)/(maxRoot-minRoot)*92;
-  }
-  const radiusA=visualRadius(inputTeeth);
-  const radiusB=visualRadius(outputTeeth);
+  const inputDims=decorateGear("input",inputTeeth);
+  const outputDims=decorateGear("output",outputTeeth);
   const centerY=165;
-  const centerDistance=(radiusA+radiusB)*0.86;
+  // Один и тот же модуль зуба и правильное межосевое расстояние:
+  // поэтому зубья входят во впадины, а не накладываются друг на друга.
+  const centerDistance=inputDims.pitchRadius+outputDims.pitchRadius;
   const centerA=350-centerDistance/2;
   const centerB=350+centerDistance/2;
-  $("inputGearPath").setAttribute("d",gearOutlinePath(inputTeeth));
-  $("outputGearPath").setAttribute("d",gearOutlinePath(outputTeeth));
-  $("inputGearPosition").setAttribute("transform","translate("+centerA+" "+centerY+") scale("+(radiusA/137)+")");
-  $("outputGearPosition").setAttribute("transform","translate("+centerB+" "+centerY+") scale("+(radiusB/137)+")");
-  $("inputGearCenter").textContent=inputTeeth;
-  $("outputGearCenter").textContent=outputTeeth;
+  $("inputGearPosition").setAttribute("transform","translate("+centerA+" "+centerY+")");
+  const phase=outputTeeth%2===0?180/outputTeeth:0;
+  $("outputGearPosition").setAttribute("transform","translate("+centerB+" "+centerY+") rotate("+phase+")");
+
+  $("inputGearLabel").setAttribute("x","190");
+  $("outputGearLabel").setAttribute("x","510");
   $("inputGearLabel").textContent="ВЕДУЩАЯ · "+inputTeeth+" ЗУБЬЕВ";
   $("outputGearLabel").textContent="ВЕДОМАЯ · "+outputTeeth+" ЗУБЬЕВ";
   const durationA=6;
@@ -268,8 +302,8 @@ function renderGearPairDiagram(){
     :speed>1
       ?"Выход быстрее в "+fmt(speed)+" раз."
       :"Скорость не меняется.";
-  $("gearPairCaption").textContent="Ведущая шестерёнка на "+inputTeeth+" зубьев вращает ведомую на "+outputTeeth+" зубьев. "+outcome+" Рисунок условный, размеры не в точном масштабе.";
-  $("gearPairSvg").setAttribute("aria-label","Ведущая шестерёнка "+inputTeeth+" зубьев, ведомая "+outputTeeth+" зубьев; ведомая вращается в противоположную сторону.");
+  $("gearPairCaption").textContent="Зубья показаны с одинаковым шагом, межосевое расстояние рассчитано по числу зубьев. "+outcome+" При большой разнице размеров рисунок получается не в масштабе по отношению к экрану.";
+  $("gearPairSvg").setAttribute("aria-label","Сцепленные шестерёнки: "+inputTeeth+" и "+outputTeeth+" зубьев, одинаковый модуль и правильное межосевое расстояние.");
 }
 function renderWormDiagram(){
   const worm=$("type").value==="worm";
@@ -277,13 +311,28 @@ function renderWormDiagram(){
   if(!worm)return;
   const teeth=Number($("driven").value)||168;
   const turns=Number($("wormTurns").value)||1;
+  const dimensions=gearDimensions(teeth);
   $("wormGearPath").setAttribute("d",gearOutlinePath(teeth));
+  $("wormWheelFace").setAttribute("r",(dimensions.pitchRadius*0.82).toFixed(2));
+  const hubRadius=Math.max(1,dimensions.pitchRadius*0.30);
+  $("wormWheelSpokes").setAttribute("d",spokePath(dimensions.pitchRadius,hubRadius));
+  $("wormWheelSpokes").setAttribute("stroke-width",Math.max(0.7,dimensions.pitchRadius*0.105).toFixed(2));
+  $("wormWheelHub").setAttribute("r",hubRadius.toFixed(2));
+  $("wormWheelHub").setAttribute("stroke-width",Math.max(0.7,dimensions.pitchRadius*0.06).toFixed(2));
+  $("wormWheelBore").setAttribute("r",Math.max(0.6,dimensions.pitchRadius*0.10).toFixed(2));
+  $("wormWheelBore").setAttribute("stroke-width",Math.max(0.5,dimensions.pitchRadius*0.035).toFixed(2));
+  const centerFont=Math.max(7,Math.min(18,dimensions.pitchRadius*0.75));
+  $("gearCenterText").setAttribute("font-size",centerFont.toFixed(1));
+  $("gearCenterText").setAttribute("y",(centerFont*0.34).toFixed(1));
+  // Подводим конец винтового червяка к краю выбранного колеса.
+  const wormShift=107-dimensions.tipRadius;
+  $("wormShaftGroup").setAttribute("transform","translate("+wormShift.toFixed(2)+" 0)");
   $("wheelToothBadge").textContent=teeth+" зубьев";
   $("gearCenterText").textContent=teeth+"T";
   $("gearSvgLabel").textContent="КОЛЕСО · "+teeth+" ЗУБЬЕВ";
   const turnWord=turns===1?"заходом":"заходами";
-  $("wormCaption").textContent="Червяк с "+turns+" "+turnWord+" приводит колесо на "+teeth+" зубьев. Рисунок условный, не в масштабе.";
-  $("wormSvg").setAttribute("aria-label","Червяк и зубчатое колесо на "+teeth+" зубьев");
+  $("wormCaption").textContent="Винтовой червяк с "+turns+" "+turnWord+" приводит колесо на "+teeth+" зубьев. Схема условная, зубья и оси показаны наглядно.";
+  $("wormSvg").setAttribute("aria-label","Винтовой червяк и зубчатое колесо на "+teeth+" зубьев");
 }
 function updateType(){
   const worm=$("type").value==="worm";
