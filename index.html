@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEGO Technic Gearbox 11.3</title>
+<title>LEGO Technic Gearbox 11.4</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#1b2130;--panel2:#252d40;--text:#f4f6fb;--muted:#aab4c8;--accent:#65b5ff;--green:#63dfa0;--line:#354057}
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ th{color:var(--muted);font-weight:600}
 .gear-svg{display:block;width:100%;height:auto;max-height:340px}
 .diagram-caption{font-size:13px;color:var(--muted);text-align:center;margin:5px 0 0}
 
-.gear-pair-svg{display:block;width:100%;height:auto;max-height:380px}
+.gear-pair-svg{display:block;width:100%;height:auto;max-height:450px}
 .gear-rotor{transform-box:fill-box;transform-origin:center;animation:gearSpinForward 6s linear infinite}
 #outputGearRotor{animation-name:gearSpinReverse}
 @keyframes gearSpinForward{to{transform:rotate(360deg)}}
@@ -47,7 +47,7 @@ th{color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
-<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.3</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
+<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.4</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
 <main>
 <section class="panel">
 <h2>1. Выбери тип передачи</h2>
@@ -215,14 +215,14 @@ function calculate(){
   }
   return {speedFactor:speedFactor,ratioTop:ratioTop,ratioBottom:ratioBottom};
 }
-function gearDimensions(teeth){
+function gearDimensions(teeth,module=1.6){
   // Единый модуль зуба для всех колёс: одинаковый шаг и корректная глубина впадин.
-  const module=1.6;
+  // В обычной паре используем более крупный масштаб для наглядности.
   const pitchRadius=module*teeth/2;
   return {pitchRadius:pitchRadius,rootRadius:Math.max(0.5,pitchRadius-1.25*module),tipRadius:pitchRadius+module};
 }
-function gearOutlinePath(teeth){
-  const dimensions=gearDimensions(teeth);
+function gearOutlinePath(teeth,module=1.6){
+  const dimensions=gearDimensions(teeth,module);
   const pitch=Math.PI*2/teeth;
   const offsets=[-0.5,-0.31,-0.19,0.19,0.31,0.5];
   const radii=[dimensions.rootRadius,dimensions.rootRadius,dimensions.tipRadius,dimensions.tipRadius,dimensions.rootRadius,dimensions.rootRadius];
@@ -248,12 +248,13 @@ function spokePath(pitchRadius,hubRadius){
   return path;
 }
 function decorateGear(prefix,teeth){
-  const dimensions=gearDimensions(teeth);
+  const displayModule=2.2;
+  const dimensions=gearDimensions(teeth,displayModule);
   const pitch=dimensions.pitchRadius;
   const faceRadius=Math.max(1,pitch*0.78);
   const hubRadius=Math.max(1,pitch*0.31);
   const boreRadius=Math.max(0.6,pitch*0.105);
-  $(prefix+"GearPath").setAttribute("d",gearOutlinePath(teeth));
+  $(prefix+"GearPath").setAttribute("d",gearOutlinePath(teeth,displayModule));
   $(prefix+"GearFace").setAttribute("r",faceRadius.toFixed(2));
   $(prefix+"GearFace").setAttribute("stroke-width",Math.max(0.7,pitch*0.025).toFixed(2));
   $(prefix+"GearSpokes").setAttribute("d",spokePath(pitch,hubRadius));
