@@ -342,7 +342,8 @@ function renderWormDiagram(){
   $("gearCenterText").setAttribute("y",(centerFont*0.34).toFixed(1));
   // Подводим конец винтового червяка к краю выбранного колеса.
   const wormShift=0;
-  $("wormShaftGroup").setAttribute("transform","translate("+wormShift.toFixed(2)+" 0)");
+  const wormVerticalShift=137-dimensions.tipRadius;
+  $("wormShaftGroup").setAttribute("transform","translate("+wormShift.toFixed(2)+" "+wormVerticalShift.toFixed(2)+")");
   // Червяк делает один оборот за 2 секунды; колесо вращается в turns/teeth раз медленнее.
   const wheelDuration=2*teeth/turns;
   $("wormWheelRotor").style.animationDuration=wheelDuration+"s";
