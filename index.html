@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEGO Technic Gearbox 11.0</title>
+<title>LEGO Technic Gearbox 11.1</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#1b2130;--panel2:#252d40;--text:#f4f6fb;--muted:#aab4c8;--accent:#65b5ff;--green:#63dfa0;--line:#354057}
 *{box-sizing:border-box}
@@ -35,11 +35,19 @@ th{color:var(--muted);font-weight:600}
 .diagram-head small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .gear-svg{display:block;width:100%;height:auto;max-height:340px}
 .diagram-caption{font-size:13px;color:var(--muted);text-align:center;margin:5px 0 0}
+
+.gear-pair-svg{display:block;width:100%;height:auto;max-height:380px}
+.gear-rotor{transform-box:fill-box;transform-origin:center;animation:gearSpinForward 6s linear infinite}
+#outputGearRotor{animation-name:gearSpinReverse}
+@keyframes gearSpinForward{to{transform:rotate(360deg)}}
+@keyframes gearSpinReverse{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.gear-rotor{animation:none!important}}
+
 @media(max-width:600px){.panel{padding:16px}th,td{padding:8px 5px;font-size:14px}}
 </style>
 </head>
 <body>
-<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.0</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
+<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 11.1</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
 <main>
 <section class="panel">
 <h2>1. Выбери тип передачи</h2>
@@ -96,6 +104,48 @@ th{color:var(--muted);font-weight:600}
     <text x="500" y="382" text-anchor="middle" fill="#eaf3ff" font-size="14" font-weight="700" id="gearSvgLabel">КОЛЕСО · 168 ЗУБЬЕВ</text>
   </svg>
   <p class="diagram-caption" id="wormCaption">Червяк с 1 заходом приводит колесо на 168 зубьев. Рисунок условный, не в масштабе.</p>
+</div>
+<div class="diagram-card" id="gearPairDiagram">
+  <div class="diagram-head">
+    <div><strong>Как сцепляются выбранные шестерёнки</strong><small>Ведущая вращает ведомую в противоположную сторону</small></div>
+    <span class="pill" id="gearPairRatio">Передача 5 : 1</span>
+  </div>
+  <svg class="gear-pair-svg" id="gearPairSvg" viewBox="0 0 700 365" role="img" aria-label="Схема пары выбранных зубчатых колёс">
+    <defs>
+      <linearGradient id="inputGearMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7e0ff"/><stop offset=".48" stop-color="#4f9bd9"/><stop offset="1" stop-color="#1d4773"/></linearGradient>
+      <linearGradient id="outputGearMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c1f5d9"/><stop offset=".48" stop-color="#55b88a"/><stop offset="1" stop-color="#245b4a"/></linearGradient>
+      <radialGradient id="inputGearFace"><stop offset="0" stop-color="#355a7b"/><stop offset="1" stop-color="#1a3550"/></radialGradient>
+      <radialGradient id="outputGearFace"><stop offset="0" stop-color="#356b58"/><stop offset="1" stop-color="#193d32"/></radialGradient>
+    </defs>
+    <g id="inputGearPosition" transform="translate(260 165) scale(.5)">
+      <g class="gear-rotor" id="inputGearRotor">
+        <path id="inputGearPath" d="" fill="url(#inputGearMetal)" stroke="#d7efff" stroke-width="2"/>
+        <circle r="111" fill="url(#inputGearFace)" stroke="#9bd1f5" stroke-width="3"/>
+        <g stroke="#82bce5" stroke-width="17" stroke-linecap="round" opacity=".8">
+          <path d="M0 -88 V-42"/><path d="M62 -62 L30 -30"/><path d="M88 0 H43"/><path d="M62 62 L30 30"/>
+          <path d="M0 88 V42"/><path d="M-62 62 L-30 30"/><path d="M-88 0 H-43"/><path d="M-62 -62 L-30 -30"/>
+        </g>
+        <circle r="38" fill="#172337" stroke="#b6dcf7" stroke-width="8"/>
+      </g>
+      <text x="0" y="7" text-anchor="middle" fill="#f3f9ff" font-size="21" font-weight="900" id="inputGearCenter">8</text>
+    </g>
+    <g id="outputGearPosition" transform="translate(440 165) scale(.5)">
+      <g class="gear-rotor" id="outputGearRotor">
+        <path id="outputGearPath" d="" fill="url(#outputGearMetal)" stroke="#d3f8e4" stroke-width="2"/>
+        <circle r="111" fill="url(#outputGearFace)" stroke="#98dbb9" stroke-width="3"/>
+        <g stroke="#80cba5" stroke-width="17" stroke-linecap="round" opacity=".8">
+          <path d="M0 -88 V-42"/><path d="M62 -62 L30 -30"/><path d="M88 0 H43"/><path d="M62 62 L30 30"/>
+          <path d="M0 88 V42"/><path d="M-62 62 L-30 30"/><path d="M-88 0 H-43"/><path d="M-62 -62 L-30 -30"/>
+        </g>
+        <circle r="38" fill="#172337" stroke="#b7e9d0" stroke-width="8"/>
+      </g>
+      <text x="0" y="7" text-anchor="middle" fill="#f3fff8" font-size="21" font-weight="900" id="outputGearCenter">40</text>
+    </g>
+    <text x="260" y="348" text-anchor="middle" fill="#b9e2ff" font-size="17" font-weight="800" id="inputGearLabel">ВЕДУЩАЯ · 8 ЗУБЬЕВ</text>
+    <text x="440" y="348" text-anchor="middle" fill="#c5f3d9" font-size="17" font-weight="800" id="outputGearLabel">ВЕДОМАЯ · 40 ЗУБЬЕВ</text>
+    <text x="350" y="30" text-anchor="middle" fill="#eaf3ff" font-size="13" opacity=".8">ВРАЩЕНИЕ В ПРОТИВОПОЛОЖНЫЕ СТОРОНЫ</text>
+  </svg>
+  <p class="diagram-caption" id="gearPairCaption">Ведущая шестерёнка на 8 зубьев вращает ведомую на 40 зубьев. Выход медленнее в 5 раз.</p>
 </div>
 </section>
 <section class="panel">
@@ -180,6 +230,47 @@ function gearOutlinePath(teeth){
   }
   return "M"+points.join(" L")+" Z";
 }
+function renderGearPairDiagram(){
+  const worm=$("type").value==="worm";
+  $("gearPairDiagram").classList.toggle("hidden",worm);
+  if(worm)return;
+
+  const inputTeeth=Number($("driver").value)||8;
+  const outputTeeth=Number($("driven").value)||40;
+  const minRoot=Math.pow(8,0.72);
+  const maxRoot=Math.pow(168,0.72);
+  function visualRadius(teeth){
+    return 40+(Math.pow(teeth,0.72)-minRoot)/(maxRoot-minRoot)*92;
+  }
+  const radiusA=visualRadius(inputTeeth);
+  const radiusB=visualRadius(outputTeeth);
+  const centerY=165;
+  const centerDistance=(radiusA+radiusB)*0.86;
+  const centerA=350-centerDistance/2;
+  const centerB=350+centerDistance/2;
+  $("inputGearPath").setAttribute("d",gearOutlinePath(inputTeeth));
+  $("outputGearPath").setAttribute("d",gearOutlinePath(outputTeeth));
+  $("inputGearPosition").setAttribute("transform","translate("+centerA+" "+centerY+") scale("+(radiusA/137)+")");
+  $("outputGearPosition").setAttribute("transform","translate("+centerB+" "+centerY+") scale("+(radiusB/137)+")");
+  $("inputGearCenter").textContent=inputTeeth;
+  $("outputGearCenter").textContent=outputTeeth;
+  $("inputGearLabel").textContent="ВЕДУЩАЯ · "+inputTeeth+" ЗУБЬЕВ";
+  $("outputGearLabel").textContent="ВЕДОМАЯ · "+outputTeeth+" ЗУБЬЕВ";
+  const durationA=6;
+  const durationB=Math.max(0.35,Math.min(120,durationA*outputTeeth/inputTeeth));
+  $("inputGearRotor").style.animationDuration=durationA+"s";
+  $("outputGearRotor").style.animationDuration=durationB+"s";
+  const gcdValue=gcd(inputTeeth,outputTeeth);
+  $("gearPairRatio").textContent="Передача "+(outputTeeth/gcdValue)+" : "+(inputTeeth/gcdValue);
+  const speed=inputTeeth/outputTeeth;
+  const outcome=speed<1
+    ?"Выход медленнее в "+fmt(1/speed)+" раз."
+    :speed>1
+      ?"Выход быстрее в "+fmt(speed)+" раз."
+      :"Скорость не меняется.";
+  $("gearPairCaption").textContent="Ведущая шестерёнка на "+inputTeeth+" зубьев вращает ведомую на "+outputTeeth+" зубьев. "+outcome+" Рисунок условный, размеры не в точном масштабе.";
+  $("gearPairSvg").setAttribute("aria-label","Ведущая шестерёнка "+inputTeeth+" зубьев, ведомая "+outputTeeth+" зубьев; ведомая вращается в противоположную сторону.");
+}
 function renderWormDiagram(){
   const worm=$("type").value==="worm";
   $("wormDiagram").classList.toggle("hidden",!worm);
@@ -203,16 +294,19 @@ function updateType(){
     ?"Червяк задаёт число зубьев за один оборот по числу заходов; колесо — ведомая деталь."
     :"Ведущая — та, которая крутится от мотора. Ведомая — та, которую она вращает.";
   renderWormDiagram();
+  renderGearPairDiagram();
 }
 $("type").addEventListener("change",function(){updateType();calculate();});
-$("driven").addEventListener("change",renderWormDiagram);
-$("wormTurns").addEventListener("change",renderWormDiagram);
+$("driver").addEventListener("change",function(){calculate();renderGearPairDiagram();});
+$("driven").addEventListener("change",function(){calculate();renderWormDiagram();renderGearPairDiagram();});
+$("wormTurns").addEventListener("change",function(){calculate();renderWormDiagram();});
 $("calculate").addEventListener("click",calculate);
 $("swap").addEventListener("click",function(){
   const oldValue=$("driver").value;
   $("driver").value=$("driven").value;
   $("driven").value=oldValue;
   calculate();
+  renderGearPairDiagram();
 });
 $("multi").addEventListener("click",function(){
   const result=calculate();
