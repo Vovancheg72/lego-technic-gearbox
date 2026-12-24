@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LEGO Technic Gearbox 12.0</title>
+<title>LEGO Technic Gearbox 12.1</title>
 <style>
 :root{color-scheme:dark;--bg:#10131b;--panel:#1b2130;--panel2:#252d40;--text:#f4f6fb;--muted:#aab4c8;--accent:#65b5ff;--green:#63dfa0;--line:#354057}
 *{box-sizing:border-box}
@@ -53,7 +53,7 @@ th{color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
-<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 12.0</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
+<header><h1>⚙️ LEGO Technic Gearbox</h1><p>Калькулятор зубчатых передач · версия 12.1</p><span class="pill">Работает онлайн и без интернета после загрузки</span></header>
 <main>
 <section class="panel">
 <h2>1. Выбери тип передачи</h2>
@@ -112,7 +112,7 @@ th{color:var(--muted);font-weight:600}
     <path d="M493 30 V43" stroke="#a9bfd8" stroke-width="1.5"/>
     <text x="500" y="382" text-anchor="middle" fill="#eaf3ff" font-size="14" font-weight="700" id="gearSvgLabel">КОЛЕСО · 168 ЗУБЬЕВ</text>
   </svg>
-  <div class="worm-reference-photo">
+  <div class="worm-reference-photo hidden" id="wormReferencePhoto">
     <img src="https://brickexperimentchannel.wordpress.com/wp-content/uploads/2023/04/wordpress_googol_build_6.jpg?w=1024" alt="LEGO Hailfire Droid Wheel с 168 внутренними зубьями и коротким червяком" loading="lazy" referrerpolicy="no-referrer">
     <p>Настоящий пример LEGO: колесо Hailfire Droid на 168 зубьев и короткий червяк. Источник: <a href="https://brickexperimentchannel.wordpress.com/2023/04/29/lego-googol-machine/" target="_blank" rel="noopener noreferrer">Brick Experiment Channel — Lego Googol Machine</a>.</p>
   </div>
@@ -329,6 +329,8 @@ function renderWormDiagram(){
   if(!worm)return;
   const teeth=Number($("driven").value)||168;
   const turns=Number($("wormTurns").value)||1;
+  // Фотография реального колеса показывается только для варианта на 168 зубьев.
+  $("wormReferencePhoto").classList.toggle("hidden",teeth!==168);
   // Наклонные витки на цилиндрическом валу: это винтовой червяк, а не гладкий палец.
   let thread="", highlight="";
   const pitch=30/turns;
